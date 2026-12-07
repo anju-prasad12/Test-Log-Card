@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Test Log Card</title>
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="saa-header">
+  <div class="saa-brand">
+    <img src="assets/logo-mark.webp" alt="">
+    <span>SWIFT&nbsp;AI&nbsp;ACADEMY</span>
+  </div>
+</header>
+<div class="topbar" aria-hidden="true"><div class="fill" id="progressFill"></div></div>
+
+<section class="cover" id="cover">
+  <div class="cover-inner">
+    <span class="badge-pill"><span class="dot"></span>Prompt Card · 30 minutes</span>
+    <div class="meta">Section 4.2 Test and Harden It · AAI-E-MC4-S02-CARD01</div>
+    <h1>Test Log Card</h1>
+    <p class="lead">Test your method three times, on three different inputs. Write down every result, even the failures, then fix the method and write its limits.</p>
+    <div class="facts">
+      <span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>About 30 minutes</span>
+      <span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Bring your Section 4.1 method</span>
+      <span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>Made-up or approved inputs only</span>
+    </div>
+    <button type="button" class="btn start" id="startBtn">Start the card
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+    </button>
+    <p class="cover-hint">9 slides · your answers save on this device as you go</p>
+  </div>
+</section>
+
+<main class="wrap deck" id="deck" hidden>
+
+  <!-- 0: contents -->
+  <section class="card lane page" aria-labelledby="laneH">
+    <h2 id="laneH" class="h3">Words used on this card</h2>
+    <dl class="words">
+      <dt>Test log</dt><dd>A table where you write down every test run and its result, including the ones that failed.</dd>
+      <dt>Standard</dt><dd>Your &ldquo;good&rdquo; line: what a correct output must look like.</dd>
+      <dt>Fault</dt><dd>The cause of a wrong output.</dd>
+      <dt>Re-run</dt><dd>Running the same input again after one change, to see if the change worked.</dd>
+      <dt>Limits</dt><dd>The inputs and situations where the method must not be used.</dd>
+    </dl>
+    <p class="hint" style="margin-top:1.1rem">Tap a step below to jump straight to it, or use Next to go in order.</p>
+    <nav class="plan" aria-label="Jump to a section">
+      <p class="hint small plan-h">Tap any step below to jump straight to it.</p>
+      <ol>
+        <li><button type="button" class="plan-link" data-goto="1"><span class="pi"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1"/><path d="M9 12l2 2 4-4"/></svg></span>Method and your standard</button></li>
+        <li><button type="button" class="plan-link" data-goto="3"><span class="pi"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2v6l-5 9a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3l-5-9V2"/><path d="M8 2h8"/><path d="M8.5 11h7"/></svg></span>Three test runs</button></li>
+        <li><button type="button" class="plan-link" data-goto="4"><span class="pi"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span>Fix and re-run</button></li>
+        <li><button type="button" class="plan-link" data-goto="6"><span class="pi"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>Write the limits</button></li>
+        <li><button type="button" class="plan-link" data-goto="7"><span class="pi"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg></span>Submit your evidence</button></li>
+      </ol>
+    </nav>
+  </section>
+
+  <!-- 1: method + standard -->
+  <section class="step page" aria-labelledby="g1">
+    <div class="step-head">
+      <span class="num"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1"/><path d="M9 12l2 2 4-4"/></svg></span>
+      <h2 id="g1">The method you are testing</h2>
+    </div>
+    <div class="grid4">
+      <label class="f"><span>Method name</span><input type="text" data-k="mname"></label>
+      <label class="f"><span>Version tested</span><input type="text" data-k="ver" placeholder="v1"></label>
+      <label class="f"><span>Owner</span><input type="text" data-k="owner"></label>
+      <label class="f"><span>Date</span><input type="text" data-k="date"></label>
+    </div>
+
+    <h3 class="sub">Your standard</h3>
+    <p class="hint">Write what a correct output must look like. Then lock it. Use the same standard for all three runs.</p>
+    <div class="std-row">
+      <label class="f"><span>A correct output must&hellip;</span><textarea rows="2" data-k="std" id="std"></textarea></label>
+      <button type="button" class="lock" id="lockBtn" aria-pressed="false">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Lock standard</span>
+      </button>
+    </div>
+    <div class="remind">
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6l7-3z"/></svg>
+      <span>Same standard for every run. Keep failed runs on this card. Do not change the standard after you see a result.</span>
+    </div>
+  </section>
+
+  <!-- 2: worked example (read-only) -->
+  <section class="step page" aria-labelledby="g2">
+    <div class="step-head">
+      <span class="num"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+      <h2 id="g2">See a worked example</h2>
+    </div>
+    <p class="example-flag"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Example only &mdash; Asha is a first-year B.Sc. learner testing her weekly club summary method. All data is made up.</p>
+
+    <div class="card limits" style="margin-bottom:1rem">
+      <dl>
+        <dt>Method</dt><dd>Weekly club activity summary &middot; v1 &middot; Owner: Asha &middot; Week 9</dd>
+        <dt>Standard</dt><dd>Every event has its name and date exactly as on the approved event list (v2). Next week&rsquo;s plan is included. No member names or phone numbers.</dd>
+      </dl>
+    </div>
+
+    <div class="tests" id="exampleTests"></div>
+
+    <div class="card limits" style="margin-top:1rem">
+      <dl>
+        <dt>Decision</dt><dd><span class="dec-tag">Restrict</span> &mdash; works for approved events only. Passed all three runs after two single changes.</dd>
+        <dt>New version</dt><dd>v1.1, Week 9 &mdash; two lines added: missing dates and unapproved events.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 3: three test runs -->
+  <section class="step page" aria-labelledby="g3">
+    <div class="step-head">
+      <span class="num"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2v6l-5 9a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3l-5-9V2"/><path d="M8 2h8"/><path d="M8.5 11h7"/></svg></span>
+      <h2 id="g3">Three test runs</h2>
+    </div>
+    <p class="hint">Choose three inputs that are different on purpose. Run 2 is kept for an incomplete or unusual input.</p>
+    <div class="runs" id="runsFront"></div>
+
+    <details class="help" style="margin-top:1.1rem">
+      <summary>What are the seven fault types?</summary>
+      <div class="faults" id="faults" style="margin-top:.85rem"></div>
+    </details>
+
+    <div class="stop" role="note" style="margin-top:1.1rem">
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 3h7.6L21 8.2v7.6L15.8 21H8.2L3 15.8V8.2z"/><path d="M8 12h8"/></svg>
+      <div><strong>Do not retry and hope.</strong> If a run fails, name the fault first. Stop and ask a person if an input has personal data or the output gives safety advice.</div>
+    </div>
+  </section>
+
+  <!-- 4: fix and re-run -->
+  <section class="step page" aria-labelledby="g4">
+    <div class="step-head">
+      <span class="num"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span>
+      <h2 id="g4">Re-run after one change</h2>
+    </div>
+    <p class="hint">For each run that failed, make one change, then run the same input again.</p>
+    <ol class="proto">
+      <li><div><h3>Evidence</h3><p>Look at the failed output and the standard.</p></div></li>
+      <li><div><h3>Name it</h3><p>Choose the fault type.</p></div></li>
+      <li><div><h3>One change</h3><p>Change only one thing.</p></div></li>
+      <li><div><h3>Re-run</h3><p>Use the same input again.</p></div></li>
+    </ol>
+    <div class="runs" id="runsBack"></div>
+  </section>
+
+  <!-- 5: decision -->
+  <section class="step page" aria-labelledby="g5">
+    <div class="step-head">
+      <span class="num"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v12"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg></span>
+      <h2 id="g5">Decision and new version</h2>
+    </div>
+    <fieldset class="f"><legend>What will you do with this method?</legend>
+      <div class="chips">
+        <label><input type="radio" name="dec" value="Accept" data-k="dec"> Accept</label>
+        <label><input type="radio" name="dec" value="Revise" data-k="dec"> Revise</label>
+        <label><input type="radio" name="dec" value="Restrict" data-k="dec"> Restrict</label>
+        <label><input type="radio" name="dec" value="Retire" data-k="dec"> Retire</label>
+      </div></fieldset>
+    <label class="f"><span>Why?</span><input type="text" data-k="decWhy"></label>
+
+    <div class="decisions">
+      <div class="dcard"><b>Accept</b>It meets the standard on every test.</div>
+      <div class="dcard"><b>Revise</b>Make another single change and test again.</div>
+      <div class="dcard"><b>Restrict</b>Use it, but not for certain inputs.</div>
+      <div class="dcard"><b>Retire</b>Stop using it for this task.</div>
+    </div>
+
+    <h3 class="sub">New version</h3>
+    <div class="grid2 tight">
+      <label class="f"><span>Version now</span><input type="text" data-k="newVer" placeholder="v1.1"></label>
+      <label class="f"><span>Date</span><input type="text" data-k="newDate"></label>
+    </div>
+    <label class="f"><span>What changed</span><input type="text" data-k="changed"></label>
+  </section>
+
+  <!-- 6: limits -->
+  <section class="step page" aria-labelledby="g6">
+    <div class="step-head">
+      <span class="num"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+      <h2 id="g6">Write the limits</h2>
+    </div>
+    <p class="hint">Say clearly when this method must not be used.</p>
+    <div class="limits-grid">
+      <label class="f"><span>Do not use for</span><textarea rows="2" data-k="lNo"></textarea></label>
+      <label class="f"><span>Stop if</span><textarea rows="2" data-k="lStop"></textarea></label>
+      <label class="f"><span>A person checks</span><textarea rows="2" data-k="lCheck"></textarea></label>
+      <label class="f"><span>Escalate to</span><textarea rows="2" data-k="lEsc"></textarea></label>
+    </div>
+
+    <div class="esc">
+      <h3><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>This part must be passed on its own</h3>
+      <p style="margin:0">Your test log and limits are checked separately in the assessment. Strong work elsewhere cannot make up for them.</p>
+    </div>
+  </section>
+
+  <!-- 7: evidence -->
+  <section class="step page" aria-labelledby="g7">
+    <div class="step-head">
+      <span class="num"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg></span>
+      <h2 id="g7">Submit your evidence</h2>
+    </div>
+    <div class="card evidence">
+      <h3>Evidence checklist</h3>
+      <p class="hint">Submit all six. The facilitator checks these, not their memory of the card.</p>
+      <ul class="ev" id="evList"></ul>
+      <p class="tally" id="evTally" aria-live="polite"></p>
+      <div class="tbtns">
+        <button type="button" class="btn" id="dlBtn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>Download my test log</button>
+        <button type="button" class="btn ghost" id="printBtn">Print</button>
+        <button type="button" class="btn ghost" id="clearBtn">Clear all</button>
+      </div>
+      <p class="saved" id="saved" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- 8: done -->
+  <section class="page done-page">
+    <div class="done-badge"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5z"/><path d="M9 12l2 2 4-4"/></svg></div>
+    <h2>That&rsquo;s the whole card.</h2>
+    <ol class="recap">
+      <li>Test on three different inputs, including one incomplete or unusual one.</li>
+      <li>Log every run against the standard, and keep the failed runs.</li>
+      <li>Name the fault before you change anything. Do not just retry.</li>
+      <li>Make one change, re-run the same input, then decide.</li>
+      <li>Write the limits: what to exclude, when to stop, who checks, who decides.</li>
+    </ol>
+    <button type="button" class="btn ghost" id="restartBtn">Back to the start screen</button>
+    <footer>
+      <dl>
+        <dt>Segment</dt><dd class="mono">AAI-E-MC4-S02-CARD01</dd>
+        <dt>Module</dt><dd>AAI-E-MC4 &middot; Section 4.2 Test and Harden It</dd>
+        <dt>Type</dt><dd>Prompt Card &middot; Theory &middot; 0.5 hours</dd>
+        <dt>Mapped criteria</dt><dd class="mono">PC 3.1 to 3.6</dd>
+        <dt>Non-compensatory</dt><dd>Yes, Element 3</dd>
+      </dl>
+      <p>Your card is saved only on this device. Swift AI Academy &middot; Draft for review</p>
+    </footer>
+  </section>
+
+</main>
+
+<footer class="deck-foot" id="deckFoot" hidden>
+  <button type="button" class="navbtn back" id="backBtn">
+    <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+    Back
+  </button>
+  <div class="deck-progress">
+    <div class="bar"><div class="fill" id="deckFill"></div></div>
+    <span id="deckCount">1 / 9</span>
+  </div>
+  <button type="button" class="navbtn next" id="nextBtn">
+    Next
+    <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+  </button>
+</footer>
+
+<script src="script.js" defer></script>
+</body>
+</html>
